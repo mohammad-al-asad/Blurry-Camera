@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["GenderBlurCameraModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.genderblurcamera.GenderBlurCameraModule"]
+  }
+}
