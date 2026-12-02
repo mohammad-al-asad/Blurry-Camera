@@ -1,0 +1,54 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.genderblurcamera'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.genderblurcamera"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+  aaptOptions {
+    noCompress "tflite"
+  }
+}
+
+dependencies {
+  def camerax_version = "1.4.0"
+  implementation "androidx.camera:camera-core:$camerax_version"
+  implementation "androidx.camera:camera-camera2:$camerax_version"
+  implementation "androidx.camera:camera-lifecycle:$camerax_version"
+  implementation "androidx.camera:camera-view:$camerax_version"
+  implementation "androidx.camera:camera-video:$camerax_version"
+  implementation "androidx.camera:camera-effects:$camerax_version"
+
+  // Google ML Kit Face Detection
+  implementation "com.google.mlkit:face-detection:16.1.7"
+
+  // Google ML Kit Pose Detection (for full-body silhouette tracking)
+  implementation "com.google.mlkit:pose-detection:18.0.0-beta5"
+
+  // Media3 Transformer renders the blurred video when an edited recording is saved.
+  // Same version as expo-video's media3 so the two don't conflict.
+  implementation "androidx.media3:media3-transformer:1.9.0"
+  implementation "androidx.media3:media3-effect:1.9.0"
+  implementation "androidx.media3:media3-common:1.9.0"
+
+  // Google ML Kit Selfie Segmentation (real body outline for full-body blur)
+  implementation "com.google.mlkit:segmentation-selfie:16.0.0-beta6"
+
+  // TensorFlow Lite for on-device Gender Classification
+  implementation "org.tensorflow:tensorflow-lite:2.16.1"
+  implementation "org.tensorflow:tensorflow-lite-support:0.4.4"
+
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.8.0"
+  implementation "com.google.guava:guava:31.1-android"
+}
